@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color Guess Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-card">
+    <section class="hud">
+      <div class="lives"><span id="lives-count">3</span> ❤️</div>
+      <div class="score">Score: <span id="score-count">0</span></div>
+      <div class="target-color">Guess Color: <span id="target-rgb">rgb(0, 0, 0)</span></div>
+      <div class="status-msg" id="status-msg"></div>
+
+      <div class="controls">
+        <div class="btn-row">
+          <button class="btn-easy" data-mode="easy">Easy</button>
+          <button class="btn-medium" data-mode="medium">Medium</button>
+          <button class="btn-hard" data-mode="hard">Hard</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn-reset" id="reset-btn">Reset</button>
+          <button class="btn-swap" id="swap-btn">Swap</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" id="color-grid"></section>
+  </main>
+
+  <div class="modal-backdrop" id="reset-modal">
+    <div class="modal">
+      <div class="modal-icon">!</div>
+      <h2>Are you sure?</h2>
+      <p>you won't be able to revert this!</p>
+      <div class="modal-actions">
+        <button class="btn-confirm" id="confirm-reset">Yes, reset it</button>
+        <button class="btn-cancel" id="cancel-reset">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #5f5ce6, #c850c0, #ffcc70);
+  padding: 20px;
+}
+
+.game-card {
+  width: 100%;
+  max-width: 980px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 36px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.hud {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.lives {
+  font-size: 24px;
+  font-weight: bold;
+  color: #111;
+}
+
+.score {
+  font-size: 16px;
+  font-weight: bold;
+  color: #111;
+}
+
+.target-color {
+  font-size: 16px;
+  font-weight: bold;
+  color: #111;
+}
+
+.status-msg {
+  min-height: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #444;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+button.active-mode {
+  outline: 3px solid #111;
+}
+
+.btn-easy {
+  background: #16a34a;
+  color: #fff;
+}
+
+.btn-medium {
+  background: #facc15;
+  color: #111;
+}
+
+.btn-hard {
+  background: #dc2626;
+  color: #fff;
+}
+
+.btn-reset {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.btn-swap {
+  background: #f59e0b;
+  color: #111;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  justify-items: center;
+}
+
+.color-box {
+  width: 100%;
+  max-width: 170px;
+  aspect-ratio: 1 / 1;
+  border: 2px solid #222;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.25s ease;
+}
+
+.color-box:hover:not(.disabled) {
+  transform: scale(1.03);
+}
+
+.color-box.disabled {
+  opacity: 0.15;
+  cursor: default;
+  pointer-events: none;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 10px;
+  padding: 32px 36px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.modal-icon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #fef3c7;
+  color: #d97706;
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #1f2937;
+}
+
+.modal p {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 22px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-confirm {
+  background: #1d4ed8;
+  color: #fff;
+  padding: 10px 18px;
+}
+
+.btn-cancel {
+  background: #ef4444;
+  color: #fff;
+  padding: 10px 18px;
+}
+
+@media (max-width: 780px) {
+  .game-card {
+    grid-template-columns: 1fr;
+  }
+
+  .color-box {
+    max-width: 110px;
+  }
+}
